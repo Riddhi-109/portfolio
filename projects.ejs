@@ -1,0 +1,228 @@
+<%- include('partials/header') %>
+
+    <!-- Projects Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">My Projects</h1>
+            <p class="page-subtitle">A collection of my work and side projects</p>
+            <div class="page-actions">
+                <a href="#all-projects" class="btn btn-primary">
+                    <i class="fas fa-rocket"></i>
+                    Explore Projects
+                </a>
+                <a href="/contact" class="btn btn-secondary">
+                    <i class="fas fa-handshake"></i>
+                    Work With Me
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Filter -->
+    <section class="projects-filter">
+        <div class="container">
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="web">Web Apps</button>
+                <button class="filter-btn" data-filter="mobile">Mobile</button>
+                <button class="filter-btn" data-filter="fullstack">Full Stack</button>
+                <button class="filter-btn" data-filter="javascript">JavaScript</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- All Projects -->
+    <section class="all-projects" id="all-projects">
+        <div class="container">
+            <div class="projects-grid">
+                <% portfolio.projects.forEach((project, index) => { %>
+                <div class="project-card detailed" data-category="fullstack javascript web" data-aos="fade-up" data-aos-delay="<%= index * 100 %>">
+                    <div class="project-image">
+                        <!-- Project Image -->
+                        <img src="/images/project<%= index + 1 %>.jpg" alt="<%= project.title %>" class="project-img"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <!-- Fallback if image doesn't exist -->
+                        <div class="image-placeholder" style="display: none;">
+                            <i class="fas fa-laptop-code"></i>
+                            <p>Project Screenshot</p>
+                        </div>
+                        <div class="project-overlay">
+                            <div class="project-links-overlay">
+                                <a href="<%= project.github %>" target="_blank" class="project-link" title="View Code">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                                <a href="<%= project.live %>" target="_blank" class="project-link" title="Live Demo">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h3 class="project-title"><%= project.title %></h3>
+                            <div class="project-status">
+                                <span class="status-badge completed">Completed</span>
+                            </div>
+                        </div>
+                        
+                        <p class="project-description"><%= project.description %></p>
+                        
+                        <div class="project-features">
+                            <h4>Key Features:</h4>
+                            <ul>
+                                <li>Responsive design that works on all devices</li>
+                                <li>Modern UI/UX with intuitive user interface</li>
+                                <li>Performance optimized for fast loading</li>
+                                <li>Clean, maintainable code structure</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="tech-tags">
+                            <% project.technologies.forEach(tech => { %>
+                            <span class="tech-tag"><%= tech %></span>
+                            <% }); %>
+                        </div>
+                        
+                        <div class="project-stats">
+                            <div class="stat">
+                                <i class="fas fa-code-branch"></i>
+                                <span>Active Development</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-users"></i>
+                                <span>Open Source</span>
+                            </div>
+                        </div>
+                        
+                        <div class="project-actions">
+                            <a href="<%= project.github %>" target="_blank" class="btn btn-small btn-outline">
+                                <i class="fab fa-github"></i>
+                                Source Code
+                            </a>
+                            <a href="<%= project.live %>" target="_blank" class="btn btn-small btn-primary">
+                                <i class="fas fa-external-link-alt"></i>
+                                Live Demo
+                            </a>
+                            <button class="btn btn-small btn-secondary project-details-btn">
+                                <i class="fas fa-info-circle"></i>
+                                Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <% }); %>
+            </div>
+        </div>
+    </section>
+
+    <!-- More Projects Coming Soon -->
+    <section class="coming-soon">
+        <div class="container">
+            <div class="coming-soon-content">
+                <div class="coming-soon-icon">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <h2>More Projects Coming Soon</h2>
+                <p>I'm constantly working on new projects and improving existing ones. Stay tuned for more exciting updates!</p>
+                <div class="current-focus">
+                    <h4>Currently Working On:</h4>
+                    <div class="focus-items">
+                        <span class="focus-tag">React Native</span>
+                        <span class="focus-tag">GraphQL</span>
+                        <span class="focus-tag">AWS</span>
+                        <span class="focus-tag">TypeScript</span>
+                        <span class="focus-tag">Node.js</span>
+                        <span class="focus-tag">MongoDB</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GitHub Stats -->
+    <section class="github-stats">
+        <div class="container">
+            <h2 class="section-title">Development Activity</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fab fa-github"></i>
+                    <h3>50+</h3>
+                    <p>Repositories</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-code"></i>
+                    <h3>100k+</h3>
+                    <p>Lines of Code</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-star"></i>
+                    <h3>150+</h3>
+                    <p>GitHub Stars</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <h3>25+</h3>
+                    <p>Contributions</p>
+                </div>
+            </div>
+            <div class="github-cta">
+                <a href="https://github.com/yourusername" target="_blank" class="btn btn-primary">
+                    <i class="fab fa-github"></i>
+                    View My GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Project filter functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const filterValue = this.getAttribute('data-filter');
+                    
+                    // Filter projects
+                    projectCards.forEach(card => {
+                        if (filterValue === 'all') {
+                            card.style.display = 'block';
+                        } else {
+                            const categories = card.getAttribute('data-category');
+                            if (categories && categories.includes(filterValue)) {
+                                card.style.display = 'block';
+                            } else {
+                                card.style.display = 'none';
+                            }
+                        }
+                    });
+                });
+            });
+
+            // Project details button functionality
+            const detailButtons = document.querySelectorAll('.project-details-btn');
+            detailButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const projectCard = this.closest('.project-card');
+                    const features = projectCard.querySelector('.project-features');
+                    
+                    if (features.style.display === 'none' || !features.style.display) {
+                        features.style.display = 'block';
+                        this.innerHTML = '<i class="fas fa-times"></i> Hide Details';
+                    } else {
+                        features.style.display = 'none';
+                        this.innerHTML = '<i class="fas fa-info-circle"></i> Details';
+                    }
+                });
+            });
+        });
+    </script>
+
+<%- include('partials/footer') %>

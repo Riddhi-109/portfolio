@@ -1,0 +1,194 @@
+<%- include('partials/header') %>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <section class="hero">
+    <!-- Add floating elements -->
+    <div class="floating-elements">
+        <div class="floating-element">💻</div>
+        <div class="floating-element">🚀</div>
+        <div class="floating-element">⭐</div>
+        <div class="floating-element">🎯</div>
+    </div>
+    ...
+</section>
+        <!-- Hero Section -->
+<section class="hero">
+    <div class="hero-container">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    Hi, I'm <span class="highlight"><%= portfolio.name %></span>
+                </h1>
+                <h2 class="hero-subtitle"><%= portfolio.title %></h2>
+                <p class="hero-description">
+                    <%= portfolio.about %>
+                </p>
+                <div class="hero-buttons">
+                    <a href="/projects" class="btn btn-primary">
+                        <i class="fas fa-project-diagram"></i>
+                        View My Work
+                    </a>
+                    <a href="/contact" class="btn btn-secondary">
+                        <i class="fas fa-paper-plane"></i>
+                        Get In Touch
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <!-- Anime/Cartoon Style Profile Photo -->
+                <div class="profile-container">
+                    <img src="/images/photo.jpg" alt="<%= portfolio.name %> - <%= portfolio.title %>" class="profile-photo anime-style"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <!-- Fallback if image doesn't exist -->
+                    <div class="image-placeholder anime-placeholder" style="display: none;">
+                        <i class="fas fa-user-ninja"></i>
+                        <p>Add anime profile photo</p>
+                    </div>
+                    <div class="profile-glow"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
+            <p class="section-subtitle">Technologies and tools I work with</p>
+            
+            <div class="skills-grid">
+                <% portfolio.skills.forEach(skill => { %>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">
+                            <i class="fas fa-code"></i>
+                            <%= skill.name %>
+                        </span>
+                        <span class="skill-percentage"><%= skill.level %>%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-level="<%= skill.level %>" style="width: 0%"></div>
+                    </div>
+                </div>
+                <% }); %>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Preview -->
+    <section class="projects-preview" id="projects">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">Some of my recent work</p>
+            
+            <div class="projects-grid">
+                <% portfolio.projects.slice(0, 3).forEach((project, index) => { %>
+                <div class="project-card glow-on-hover" data-aos="fade-up" data-aos-delay="<%= index * 100 %>">
+    ...
+</div>
+                    <div class="project-image">
+                        <!-- Project Image - Add your images as project1.jpg, project2.jpg, etc. -->
+                        <img src="/images/project<%= index + 1 %>.jpg" alt="<%= project.title %>" class="project-img"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <!-- Fallback if image doesn't exist -->
+                        <div class="image-placeholder" style="display: none;">
+                            <i class="fas fa-laptop-code"></i>
+                            <p>Project Screenshot</p>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title"><%= project.title %></h3>
+                        <p class="project-description"><%= project.description %></p>
+                        
+                        <div class="tech-tags">
+                            <% project.technologies.forEach(tech => { %>
+                            <span class="tech-tag"><%= tech %></span>
+                            <% }); %>
+                        </div>
+                        
+                        <div class="project-links">
+                            <a href="<%= project.github %>" target="_blank" class="btn btn-small btn-outline">
+                                <i class="fab fa-github"></i>
+                                Code
+                            </a>
+                            <a href="<%= project.live %>" target="_blank" class="btn btn-small btn-primary">
+                                <i class="fas fa-external-link-alt"></i>
+                                Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <% }); %>
+            </div>
+            
+            <div class="view-all-projects">
+                <a href="/projects" class="btn btn-outline">
+                    <i class="fas fa-arrow-right"></i>
+                    View All Projects
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experience">
+        <div class="container">
+            <h2 class="section-title">Professional Experience</h2>
+            <p class="section-subtitle">My journey so far</p>
+            
+            <div class="timeline">
+                <% portfolio.experience.forEach((exp, index) => { %>
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="<%= index * 100 %>">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title"><%= exp.position %></h3>
+                        <h4 class="timeline-company"><%= exp.company %></h4>
+                        <span class="timeline-period"><%= exp.period %></span>
+                        <p class="timeline-description"><%= exp.description %></p>
+                    </div>
+                </div>
+                <% }); %>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to work together?</h2>
+                <p class="cta-description">
+                    I'm always interested in new opportunities and exciting projects. Let's discuss how we can bring your ideas to life.
+                </p>
+                <a href="/contact" class="btn btn-primary btn-large">
+                    <i class="fas fa-paper-plane"></i>
+                    Start a Conversation
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Image fallback handling
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if images loaded successfully
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.addEventListener('error', function() {
+                    this.style.display = 'none';
+                    const fallback = this.nextElementSibling;
+                    if (fallback && fallback.classList.contains('image-placeholder')) {
+                        fallback.style.display = 'flex';
+                    }
+                });
+                
+                img.addEventListener('load', function() {
+                    this.classList.add('loaded');
+                });
+            });
+        });
+    </script>
+
+<%- include('partials/footer') %>

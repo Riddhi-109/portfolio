@@ -1,0 +1,105 @@
+<%- include('partials/header', { title: 'Page Not Found - 404' }) %>
+
+    <!-- 404 Error Section -->
+    <section class="error-page">
+        <div class="container">
+            <div class="error-content">
+                <div class="error-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                
+                <div class="error-number">404</div>
+                
+                <h1 class="error-title">Page Not Found</h1>
+                
+                <p class="error-description">
+                    Oops! The page you're looking for seems to have wandered off into the digital void. 
+                    It might have been moved, deleted, or perhaps it never existed in the first place.
+                </p>
+
+                <div class="error-suggestions">
+                    <h3>Here are some helpful links instead:</h3>
+                    <div class="suggestion-links">
+                        <a href="/" class="suggestion-link">
+                            <i class="fas fa-home"></i>
+                            Home Page
+                        </a>
+                        <a href="/projects" class="suggestion-link">
+                            <i class="fas fa-project-diagram"></i>
+                            View Projects
+                        </a>
+                        <a href="/contact" class="suggestion-link">
+                            <i class="fas fa-envelope"></i>
+                            Contact Me
+                        </a>
+                    </div>
+                </div>
+
+                <div class="error-actions">
+                    <a href="/" class="btn btn-primary btn-large">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Homepage
+                    </a>
+                    <button onclick="history.back()" class="btn btn-secondary">
+                        <i class="fas fa-undo"></i>
+                        Go Back
+                    </button>
+                </div>
+
+                <div class="error-search">
+                    <h4>Or try searching:</h4>
+                    <div class="search-box">
+                        <input type="text" id="errorSearch" placeholder="What are you looking for?">
+                        <button class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fun Animation -->
+            <div class="error-animation">
+                <div class="floating-element">
+                    <i class="fas fa-file-code"></i>
+                </div>
+                <div class="floating-element">
+                    <i class="fas fa-database"></i>
+                </div>
+                <div class="floating-element">
+                    <i class="fas fa-bug"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Simple search functionality for 404 page
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('errorSearch');
+            const searchBtn = document.querySelector('.search-btn');
+            
+            function performSearch() {
+                const query = searchInput.value.trim();
+                if (query) {
+                    // Simple search redirection (you can enhance this)
+                    if (query.toLowerCase().includes('project')) {
+                        window.location.href = '/projects';
+                    } else if (query.toLowerCase().includes('contact')) {
+                        window.location.href = '/contact';
+                    } else {
+                        // Default search behavior
+                        window.location.href = '/?search=' + encodeURIComponent(query);
+                    }
+                }
+            }
+            
+            searchBtn.addEventListener('click', performSearch);
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+        });
+    </script>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,332 @@
+<%- include('partials/header') %>
+
+    <!-- Contact Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Get In Touch</h1>
+            <p class="page-subtitle">I'd love to hear from you. Send me a message and I'll respond as soon as possible.</p>
+        </div>
+    </section>
+
+    <!-- Contact Content -->
+    <section class="contact-content">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Form -->
+                <div class="contact-form-container">
+                    <% if (success) { %>
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Thank you for your message!</h4>
+                                <p>I'll get back to you within 24 hours.</p>
+                            </div>
+                        </div>
+                    <% } %>
+                    
+                    <% if (errors.length > 0) { %>
+                        <div class="alert alert-error">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <div>
+                                <h4>Please fix the following errors:</h4>
+                                <ul>
+                                    <% errors.forEach(error => { %>
+                                        <li><%= error.msg %></li>
+                                    <% }); %>
+                                </ul>
+                            </div>
+                        </div>
+                    <% } %>
+
+                    <form class="contact-form" method="POST" action="/contact" id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name" class="form-label">
+                                    <i class="fas fa-user"></i>
+                                    Full Name *
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="name" 
+                                    name="name" 
+                                    class="form-input <%= errors.some(e => e.path === 'name') ? 'error' : '' %>"
+                                    value="<%= formData.name || '' %>"
+                                    placeholder="Enter your full name"
+                                    required
+                                >
+                                <% errors.forEach(error => { %>
+                                    <% if (error.path === 'name') { %>
+                                        <span class="error-message"><i class="fas fa-exclamation-circle"></i> <%= error.msg %></span>
+                                    <% } %>
+                                <% }); %>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email" class="form-label">
+                                    <i class="fas fa-envelope"></i>
+                                    Email Address *
+                                </label>
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    name="email" 
+                                    class="form-input <%= errors.some(e => e.path === 'email') ? 'error' : '' %>"
+                                    value="<%= formData.email || '' %>"
+                                    placeholder="Enter your email address"
+                                    required
+                                >
+                                <% errors.forEach(error => { %>
+                                    <% if (error.path === 'email') { %>
+                                        <span class="error-message"><i class="fas fa-exclamation-circle"></i> <%= error.msg %></span>
+                                    <% } %>
+                                <% }); %>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject" class="form-label">
+                                <i class="fas fa-tag"></i>
+                                Subject *
+                            </label>
+                            <input 
+                                type="text" 
+                                id="subject" 
+                                name="subject" 
+                                class="form-input <%= errors.some(e => e.path === 'subject') ? 'error' : '' %>"
+                                value="<%= formData.subject || '' %>"
+                                placeholder="What is this regarding?"
+                                required
+                            >
+                            <% errors.forEach(error => { %>
+                                <% if (error.path === 'subject') { %>
+                                    <span class="error-message"><i class="fas fa-exclamation-circle"></i> <%= error.msg %></span>
+                                <% } %>
+                            <% }); %>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message" class="form-label">
+                                <i class="fas fa-comment"></i>
+                                Message *
+                            </label>
+                            <textarea 
+                                id="message" 
+                                name="message" 
+                                class="form-textarea <%= errors.some(e => e.path === 'message') ? 'error' : '' %>"
+                                rows="6" 
+                                placeholder="Tell me about your project or inquiry..."
+                                required
+                            ><%= formData.message || '' %></textarea>
+                            <% errors.forEach(error => { %>
+                                <% if (error.path === 'message') { %>
+                                    <span class="error-message"><i class="fas fa-exclamation-circle"></i> <%= error.msg %></span>
+                                <% } %>
+                            <% }); %>
+                            <div class="character-count">
+                                <span id="charCount">0</span> characters (minimum 10)
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+                            <i class="fas fa-paper-plane"></i>
+                            Send Message
+                            <span class="loading-spinner" id="loadingSpinner" style="display: none;"></span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="contact-info">
+                    <div class="info-card">
+                        <h3 class="info-title">
+                            <i class="fas fa-info-circle"></i>
+                            Contact Information
+                        </h3>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Email</h4>
+                                <p>your.email@example.com</p>
+                                <a href="mailto:your.email@example.com" class="contact-link">Send Email</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Phone</h4>
+                                <p>+1 (555) 123-4567</p>
+                                <a href="tel:+15551234567" class="contact-link">Call Now</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Location</h4>
+                                <p>Your City, Country</p>
+                                <a href="#" class="contact-link">View on Map</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Response Time</h4>
+                                <p>Within 24 hours</p>
+                                <span class="status-available">Available</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="social-card">
+                        <h4>Follow & Connect</h4>
+                        <div class="social-links-vertical">
+                            <a href="https://github.com/yourusername" target="_blank" class="social-link">
+                                <i class="fab fa-github"></i>
+                                GitHub
+                            </a>
+                            <a href="https://linkedin.com/in/yourusername" target="_blank" class="social-link">
+                                <i class="fab fa-linkedin"></i>
+                                LinkedIn
+                            </a>
+                            <a href="https://twitter.com/yourusername" target="_blank" class="social-link">
+                                <i class="fab fa-twitter"></i>
+                                Twitter
+                            </a>
+                            <a href="https://instagram.com/yourusername" target="_blank" class="social-link">
+                                <i class="fab fa-instagram"></i>
+                                Instagram
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- FAQ -->
+                    <div class="faq-card">
+                        <h4>Quick Answers</h4>
+                        <div class="faq-item">
+                            <h5>What's your availability?</h5>
+                            <p>I'm currently available for freelance projects and full-time opportunities.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h5>Do you work remotely?</h5>
+                            <p>Yes, I'm comfortable with both remote and on-site work arrangements.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h5>What's your typical response time?</h5>
+                            <p>I usually respond to emails within 24 hours, often much sooner.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.getElementById('contactForm');
+            const messageTextarea = document.getElementById('message');
+            const charCount = document.getElementById('charCount');
+            const submitBtn = document.getElementById('submitBtn');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+
+            // Character count for message
+            if (messageTextarea && charCount) {
+                messageTextarea.addEventListener('input', function() {
+                    const count = this.value.length;
+                    charCount.textContent = count;
+                    
+                    if (count < 10) {
+                        charCount.style.color = '#CD5C5C';
+                    } else if (count < 50) {
+                        charCount.style.color = '#F4A460';
+                    } else {
+                        charCount.style.color = '#556B2F';
+                    }
+                });
+
+                // Initialize count
+                charCount.textContent = messageTextarea.value.length;
+            }
+
+            // Form submission handling
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    // Basic validation
+                    const message = messageTextarea.value.trim();
+                    if (message.length < 10) {
+                        e.preventDefault();
+                        alert('Please enter a message with at least 10 characters.');
+                        return;
+                    }
+
+                    // Show loading state
+                    if (submitBtn && loadingSpinner) {
+                        submitBtn.disabled = true;
+                        loadingSpinner.style.display = 'inline-block';
+                        submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Sending...';
+                    }
+                });
+            }
+
+            // Real-time validation
+            const formInputs = contactForm.querySelectorAll('input, textarea');
+            formInputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    validateField(this);
+                });
+                
+                input.addEventListener('input', function() {
+                    clearFieldError(this);
+                });
+            });
+
+            function validateField(field) {
+                const value = field.value.trim();
+                clearFieldError(field);
+                
+                if (field.hasAttribute('required') && !value) {
+                    showFieldError(field, 'This field is required');
+                    return false;
+                }
+                
+                if (field.type === 'email' && value) {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(value)) {
+                        showFieldError(field, 'Please enter a valid email address');
+                        return false;
+                    }
+                }
+                
+                return true;
+            }
+
+            function showFieldError(field, message) {
+                field.classList.add('error');
+                const errorElement = document.createElement('span');
+                errorElement.className = 'error-message';
+                errorElement.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${message}`;
+                field.parentNode.appendChild(errorElement);
+            }
+
+            function clearFieldError(field) {
+                field.classList.remove('error');
+                const existingError = field.parentNode.querySelector('.error-message');
+                if (existingError) {
+                    existingError.remove();
+                }
+            }
+        });
+    </script>
+
+<%- include('partials/footer') %>

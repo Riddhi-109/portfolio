@@ -1,0 +1,143 @@
+<%- include('partials/header', { title: 'Server Error - 500' }) %>
+
+    <!-- Error Section -->
+    <section class="error-page server-error">
+        <div class="container">
+            <div class="error-content">
+                <div class="error-icon">
+                    <i class="fas fa-server"></i>
+                </div>
+                
+                <div class="error-number">500</div>
+                
+                <h1 class="error-title">Server Error</h1>
+                
+                <p class="error-description">
+                    Something went wrong on our end. Don't worry, it's not you - it's us. 
+                    Our technical team has been notified and is working to fix the issue.
+                </p>
+
+                <!-- Technical Details (only show in development) -->
+                <% if (error && process.env.NODE_ENV === 'development') { %>
+                <div class="error-details">
+                    <h3>Technical Details (Development):</h3>
+                    <div class="error-debug">
+                        <pre><code><%= error.stack %></code></pre>
+                    </div>
+                </div>
+                <% } %>
+
+                <div class="error-suggestions">
+                    <h3>While we fix this, you can:</h3>
+                    <div class="suggestion-cards">
+                        <div class="suggestion-card">
+                            <i class="fas fa-redo"></i>
+                            <h4>Refresh the Page</h4>
+                            <p>Sometimes a simple refresh can resolve temporary issues.</p>
+                            <button onclick="window.location.reload()" class="btn btn-small">
+                                Refresh Now
+                            </button>
+                        </div>
+                        
+                        <div class="suggestion-card">
+                            <i class="fas fa-home"></i>
+                            <h4>Go to Homepage</h4>
+                            <p>Return to the homepage and try navigating again.</p>
+                            <a href="/" class="btn btn-small btn-primary">
+                                Go Home
+                            </a>
+                        </div>
+                        
+                        <div class="suggestion-card">
+                            <i class="fas fa-envelope"></i>
+                            <h4>Report the Issue</h4>
+                            <p>If this persists, please let me know about it.</p>
+                            <a href="/contact" class="btn btn-small btn-secondary">
+                                Contact Support
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="error-status">
+                    <div class="status-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Error Time: <strong><%= new Date().toLocaleString() %></strong></span>
+                    </div>
+                    <div class="status-item">
+                        <i class="fas fa-code-branch"></i>
+                        <span>Environment: <strong><%= process.env.NODE_ENV || 'production' %></strong></span>
+                    </div>
+                </div>
+
+                <div class="error-actions">
+                    <a href="/" class="btn btn-primary btn-large">
+                        <i class="fas fa-home"></i>
+                        Homepage
+                    </a>
+                    <button onclick="history.back()" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i>
+                        Go Back
+                    </button>
+                    <a href="/contact" class="btn btn-outline">
+                        <i class="fas fa-bug"></i>
+                        Report Bug
+                    </a>
+                </div>
+            </div>
+
+            <!-- System Animation -->
+            <div class="system-animation">
+                <div class="server-rack">
+                    <div class="server-blade error"></div>
+                    <div class="server-blade"></div>
+                    <div class="server-blade"></div>
+                    <div class="server-blade"></div>
+                </div>
+                <div class="pulse-effect"></div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add some interactive elements
+            const serverBlades = document.querySelectorAll('.server-blade');
+            
+            serverBlades.forEach((blade, index) => {
+                // Random blinking effect for server blades
+                setInterval(() => {
+                    if (!blade.classList.contains('error')) {
+                        blade.classList.toggle('active');
+                    }
+                }, 1000 + (index * 200));
+            });
+
+            // Auto-refresh countdown (optional)
+            let countdown = 10;
+            const countdownElement = document.createElement('div');
+            countdownElement.className = 'auto-refresh-countdown';
+            countdownElement.innerHTML = `Auto-refresh in <strong>${countdown}</strong> seconds...`;
+            
+            const refreshBtn = document.querySelector('button[onclick="window.location.reload()"]');
+            refreshBtn.parentNode.appendChild(countdownElement);
+
+            const countdownInterval = setInterval(() => {
+                countdown--;
+                countdownElement.innerHTML = `Auto-refresh in <strong>${countdown}</strong> seconds...`;
+                
+                if (countdown <= 0) {
+                    clearInterval(countdownInterval);
+                    window.location.reload();
+                }
+            }, 1000);
+
+            // Stop auto-refresh if user interacts
+            document.addEventListener('click', () => {
+                clearInterval(countdownInterval);
+                countdownElement.style.display = 'none';
+            });
+        });
+    </script>
+
+<%- include('partials/footer') %>
